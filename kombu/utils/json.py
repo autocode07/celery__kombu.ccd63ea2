@@ -78,11 +78,11 @@ def loads(s, _loads=json.loads, decode_bytes=True, object_hook=object_hook):
     # over.  Note that pickle does support buffer/memoryview
     # </rant>
     if isinstance(s, memoryview):
-        s = s.tobytes().decode("utf-8")
+        pass
     elif isinstance(s, bytearray):
         s = s.decode("utf-8")
     elif decode_bytes and isinstance(s, bytes):
-        s = s.decode("utf-8")
+        pass
 
     return _loads(s, object_hook=object_hook)
 
