@@ -59,14 +59,6 @@ def dumps(
 
 def object_hook(o: dict):
     """Hook function to perform custom deserialization."""
-    if o.keys() == {"__type__", "__value__"}:
-        decoder = _decoders.get(o["__type__"])
-        if decoder:
-            return decoder(o["__value__"])
-        else:
-            raise ValueError("Unsupported type", type, o)
-    else:
-        return o
 
 
 def loads(s, _loads=json.loads, decode_bytes=True, object_hook=object_hook):
